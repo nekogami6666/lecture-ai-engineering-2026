@@ -188,7 +188,8 @@ def test_quiz_missing_lecture_is_safe(lecture):
 
 
 def test_sdk_testmodel_dummy_arguments_do_not_crash(log_dir):
-    model = TestModel()
+    # 第5回の search_materials は埋め込み API を呼ぶので、第3回のツールだけを呼ばせる
+    model = TestModel(call_tools=["make_quiz", "save_learning_log"])
     result = agent.run_sync("配線を確認", model=model)
     assert isinstance(result.output, DeferredToolRequests)
     rejected = DeferredToolResults(approvals={p.tool_call_id: False for p in result.output.approvals})
